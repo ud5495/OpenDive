@@ -61,6 +61,10 @@ pub enum ContentPart {
 pub struct Message {
     pub role: Role,
     pub content: Vec<ContentPart>,
+    /// Set on [`Role::Tool`] messages to correlate with a [`ToolCall`] id.
+    pub tool_call_id: Option<String>,
+    /// Tool calls requested by an assistant message.
+    pub tool_calls: Vec<ToolCall>,
 }
 
 impl Message {
@@ -68,6 +72,8 @@ impl Message {
         Self {
             role,
             content: vec![ContentPart::Text(text.into())],
+            tool_call_id: None,
+            tool_calls: Vec::new(),
         }
     }
 
@@ -81,6 +87,30 @@ impl Message {
 
     pub fn assistant(text: impl Into<String>) -> Self {
         Self::text(Role::Assistant, text)
+    }
+
+    /// Result of a tool call, returned to the model as a `tool` message.
+    pub fn tool_result(tool_call_id: impl Into<String>, content: impl Into<String>) -> Self {
+        Self {
+            role: Role::Tool,
+            content: vec![ContentPart::Text(content.into())],
+            tool_call_id: Some(tool_call_id.into()),
+            tool_calls: Vec::new(),
+        }
+    }
+
+    /// Assistant message carrying tool calls (with optional accompanying text).
+    pub fn assistant_tool_calls(text: Option<&str>, tool_calls: Vec<ToolCall>) -> Self {
+        let mut content = Vec::new();
+        if let Some(text) = text {
+            content.push(ContentPart::Text(text.to_string()));
+        }
+        Self {
+            role: Role::Assistant,
+            content,
+            tool_call_id: None,
+            tool_calls,
+        }
     }
 
     pub fn with_jpeg(mut self, jpeg: Vec<u8>) -> Self {

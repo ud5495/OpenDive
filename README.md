@@ -39,18 +39,18 @@ Tell your computer what you want, by voice or text. Watch it work. Interrupt it 
 
 ### Build from source
 
-Prerequisites: Node 20+, Rust stable, Python 3.11+, platform build deps.
+Prerequisites: Node 20+, Rust stable, Python 3.11+, platform build deps (see [`INSTALL.md`](INSTALL.md) for per-OS install commands, including `sudo apt-get install -y libwebkit2gtk-4.1-dev` on Ubuntu/Debian).
 
 ```bash
 git clone https://github.com/ud5495/OpenDive.git
-cd opendive
+cd OpenDive
 npm ci
 python -m venv .venv && . .venv/bin/activate
 pip install -r sidecar/requirements.txt
 npm run tauri dev
 ```
 
-Full setup, tests, sidecar builds, and packaging: [`docs/guides/developer-guide.md`](docs/guides/developer-guide.md).
+Full setup, tests, sidecar builds, and packaging: [`INSTALL.md`](INSTALL.md) and [`docs/guides/developer-guide.md`](docs/guides/developer-guide.md).
 
 ## Quickstart (dev)
 
@@ -70,6 +70,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"sys.ping","params":{}}' | pytho
 | Document | What it covers |
 |---|---|
 | [`plan.md`](plan.md) | Full functional specification, architecture, safety, phases, OSS workflow |
+| [`INSTALL.md`](INSTALL.md) | System dependencies and build-from-source install commands (incl. `libwebkit2gtk-4.1-dev`) |
 | [`docs/codebase-map.md`](docs/codebase-map.md) | **Which file does what**, entry points, module map, "where to change X" |
 | [`docs/architecture.md`](docs/architecture.md) | System design, transports, data flow, invariants |
 | [`docs/guides/user-guide.md`](docs/guides/user-guide.md) | Install, permissions, usage, safety levels, uninstall |

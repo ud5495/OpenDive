@@ -5,8 +5,8 @@
 - Node.js 20+ with npm
 - Rust stable via `rustup` (`rustup component add rustfmt clippy`)
 - Python 3.11+
-- Platform build dependencies:
-  - **Ubuntu/Debian:** `sudo apt install libwebkit2gtk-4.1-dev libx11-dev libxtst-dev libasound2-dev patchelf`
+- Platform build dependencies (full commands per OS in [`INSTALL.md`](../INSTALL.md)):
+  - **Ubuntu/Debian:** `sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libx11-dev libxtst-dev libasound2-dev patchelf libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev`
   - **macOS:** `xcode-select --install`
   - **Windows:** Visual Studio Build Tools (C++ workload) + WebView2 runtime
 
@@ -14,7 +14,7 @@
 
 ```bash
 git clone https://github.com/ud5495/OpenDive.git
-cd opendive
+cd OpenDive
 git remote add upstream https://github.com/ud5495/OpenDive.git
 
 npm ci

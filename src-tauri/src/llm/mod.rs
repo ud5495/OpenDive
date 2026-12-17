@@ -118,11 +118,20 @@ mod tests {
     }
 
     #[test]
-    fn scaffold_adapters_report_not_implemented() {
-        let adapter = adapter_for("openai").unwrap();
-        let err = adapter.open_turn("test-model").err().unwrap();
-        assert!(matches!(err, LlmError::NotImplemented("openai")));
-        let err = adapter.open_realtime("test-model").err().unwrap();
+    fn openai_turn_session_opens_and_stubs_report_not_implemented() {
+        let openai = adapter_for("openai").unwrap();
+        assert!(openai.open_turn("test-model").is_ok());
+        assert!(matches!(
+            openai.open_turn("   "),
+            Err(LlmError::Provider(_))
+        ));
+        let err = openai.open_realtime("test-model").err().unwrap();
         assert!(matches!(err, LlmError::Unsupported(_)));
+
+        for name in ["anthropic", "google", "ollama"] {
+            let adapter = adapter_for(name).unwrap();
+            let err = adapter.open_turn("test-model").err().unwrap();
+            assert!(matches!(err, LlmError::NotImplemented(_)));
+        }
     }
 }

@@ -22,6 +22,7 @@ This is the public map of the repository. It tells you where to look, where to c
 opendive/
 ├── README.md                     Storefront: pitch, install, quickstart, docs map, contributing
 ├── LICENSE                       Apache-2.0
+├── INSTALL.md                    System deps + build-from-source install (libwebkit2gtk-4.1-dev, etc.)
 ├── CONTRIBUTING.md               How to join, setup, style, commits, PR flow
 ├── CODE_OF_CONDUCT.md            Contributor Covenant 2.1
 ├── SECURITY.md                   Threat model + private disclosure
@@ -87,7 +88,7 @@ opendive/
 │       │   ├── mod.rs
 │       │   ├── input.rs          InputSink trait + enigo backend (stub)
 │       │   ├── coords.rs         CoordinateMapper: canonical physical px ↔ platform coords
-│       │   ├── shell.rs          Process-group shell exec with timeout/kill (stub)
+│       │   ├── shell.rs          Process-group shell exec with timeout, encoding, kill
 │       │   ├── files.rs          File move/copy/delete/rename
 │       │   └── clipboard.rs      Clipboard read/write
 │       ├── safety/
@@ -100,7 +101,7 @@ opendive/
 │       │   ├── mod.rs            Adapter traits (TurnSession, RealtimeSession, capabilities)
 │       │   ├── router.rs         Capability-aware primary/fallback selection
 │       │   ├── base.rs           Shared message/tool types
-│       │   ├── openai.rs         OpenAI adapter (stub)
+│       │   ├── openai.rs         OpenAI Chat Completions TurnSession (text, JPEG, tools)
 │       │   ├── anthropic.rs      Anthropic adapter (stub)
 │       │   ├── gemini.rs         Google adapter (stub)
 │       │   ├── ollama.rs         Local adapter (stub)
