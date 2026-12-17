@@ -5,7 +5,7 @@ description = "OpenDive — open-source, model-agnostic computer-use agent"
 authors = ["OpenDive contributors"]
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/opendive/opendive"
+repository = "https://github.com/ud5495/OpenDive"
 
 [lib]
 name = "opendive_lib"

@@ -28,9 +28,9 @@ Prerequisites:
   - **Windows:** VS Build Tools + WebView2 runtime
 
 ```bash
-git clone https://github.com/<your-user>/opendive.git
+git clone https://github.com/<your-user>/OpenDive.git
 cd opendive
-git remote add upstream https://github.com/<org>/opendive.git
+git remote add upstream https://github.com/ud5495/OpenDive.git
 
 npm ci
 python -m venv .venv
@@ -92,7 +92,7 @@ Conventions:
 
 - Use the **Bug report** or **Feature request** templates.
 - For security issues **do not open a public issue** — use GitHub Security Advisories (see [`SECURITY.md`](SECURITY.md)).
-- For questions/ideas use [Discussions](https://github.com/<org>/opendive/discussions).
+- For questions/ideas use [Discussions](https://github.com/ud5495/OpenDive/discussions).
 
 ## Keeping your fork in sync
 

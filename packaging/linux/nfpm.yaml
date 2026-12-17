@@ -11,7 +11,7 @@ maintainer: OpenDive contributors <maintainers@opendive.invalid>
 description: |
   OpenDive — open-source, cross-platform, model-agnostic computer-use agent.
 vendor: OpenDive contributors
-homepage: https://github.com/opendive/opendive
+homepage: https://github.com/ud5495/OpenDive
 license: Apache-2.0
 depends:
   - libwebkit2gtk-4.1-0

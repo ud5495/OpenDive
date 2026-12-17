@@ -24,7 +24,7 @@ Tell your computer what you want, by voice or text. Watch it work. Interrupt it 
 
 | Platform | Download | Notes |
 |---|---|---|
-| Windows 10/11 (x64, ARM64) | `.msi` / `.exe` from [Releases](https://github.com/opendive/opendive/releases) | First release target |
+| Windows 10/11 (x64, ARM64) | `.msi` / `.exe` from [Releases](https://github.com/ud5495/OpenDive/releases) | First release target |
 | macOS 13+ (Intel, Apple Silicon) | `.dmg` from Releases | Grant Screen Recording + Accessibility + Microphone on first run |
 | Linux (x64, X11) | `.deb` / `.AppImage` from Releases | Wayland support is experimental; see troubleshooting |
 
@@ -42,7 +42,7 @@ Tell your computer what you want, by voice or text. Watch it work. Interrupt it 
 Prerequisites: Node 20+, Rust stable, Python 3.11+, platform build deps.
 
 ```bash
-git clone https://github.com/<org>/opendive.git
+git clone https://github.com/ud5495/OpenDive.git
 cd opendive
 npm ci
 python -m venv .venv && . .venv/bin/activate
@@ -87,11 +87,11 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"sys.ping","params":{}}' | pytho
 We want contributors. Start here:
 
 1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) — setup, style, commit convention, PR process.
-2. Pick a [`good first issue`](https://github.com/opendive/opendive/labels/good%20first%20issue) and comment "I'll take this".
+2. Pick a [`good first issue`](https://github.com/ud5495/OpenDive/labels/good%20first%20issue) and comment "I'll take this".
 3. Fork → branch → PR. CI runs on every PR; first response within ~48h.
 4. Be kind. Credit is permanent.
 
-Questions and ideas: [Discussions](https://github.com/opendive/opendive/discussions). Security: see [`SECURITY.md`](SECURITY.md) — never open a public issue for vulnerabilities.
+Questions and ideas: [Discussions](https://github.com/ud5495/OpenDive/discussions). Security: see [`SECURITY.md`](SECURITY.md) — never open a public issue for vulnerabilities.
 
 ## Safety & privacy summary
 

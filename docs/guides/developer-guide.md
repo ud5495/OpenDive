@@ -13,9 +13,9 @@
 ## Clone and install
 
 ```bash
-git clone https://github.com/<org>/opendive.git
+git clone https://github.com/ud5495/OpenDive.git
 cd opendive
-git remote add upstream https://github.com/<org>/opendive.git
+git remote add upstream https://github.com/ud5495/OpenDive.git
 
 npm ci
 

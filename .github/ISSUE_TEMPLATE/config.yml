@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions & ideas
-    url: https://github.com/opendive/opendive/discussions
+    url: https://github.com/ud5495/OpenDive/discussions
     about: Ask questions, share setups, show and tell
   - name: Security vulnerability
-    url: https://github.com/opendive/opendive/security/advisories/new
+    url: https://github.com/ud5495/OpenDive/security/advisories/new
     about: Report privately — do not open a public issue
