@@ -1,0 +1,30 @@
+# OpenDive safety policy rules.
+# NOTE: policy matching is heuristic defense-in-depth, not a sandbox.
+# See docs/guides/safety-guide.md for the full model and limitations.
+
+blocked_patterns:
+  - args: ["rm", "-rf", "/"]
+  - args: ["format"]
+  - args: ["shutdown", "/s"]
+  - args: ["reg", "delete"]
+  - args: ["Clear-RecycleBin"]
+  - args: ["mkfs"]
+  - regex: "Remove-Item.*-Recurse.*-Force"
+  - regex: "(?i)(curl|wget).*\\|.*(sh|bash|powershell)" # download-and-execute
+
+confirm_actions:
+  shell:
+    ["rm", "del", "rmdir", "Remove-Item", "shutdown", "format", "reg",
+     "cmd /c", "powershell -enc", "python -c", "node -e", "bash -c"]
+  browser: ["submit_form", "purchase", "send_message"]
+  file: ["delete", "move", "rename", "overwrite"]
+  app: ["send_message", "send_email"]
+  type: ["type"]
+
+rate_limit:
+  actions_per_minute: 120
+  max_shell_commands_per_minute: 30
+
+confirmation:
+  timeout_seconds: 3 # 0 waits indefinitely
+  timeout_action: allow # allow = Skydive-style pause-then-proceed; deny = auto-cancel (strict default)

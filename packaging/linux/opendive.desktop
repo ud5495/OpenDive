@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=OpenDive
+Comment=Open-source computer-use agent
+Exec=opendive
+Icon=opendive
+Terminal=false
+Type=Application
+Categories=Utility;Accessibility;
+Keywords=agent;automation;assistant;
+StartupWMClass=OpenDive

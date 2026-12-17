@@ -1,0 +1,19 @@
+name: Bug report
+description: Something broke
+labels: [bug, needs triage]
+body:
+  - type: textarea
+    attributes: { label: "What happened?", description: "Also paste any error from logs" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Steps to reproduce" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "OS + version", placeholder: "Windows 11 24H2 / macOS 15.2 / Ubuntu 24.04 X11" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "OpenDive version", placeholder: "v0.1.0 or commit SHA" }
+  - type: dropdown
+    attributes: { label: "Safety level", options: [strict, normal, permissive] }
+  - type: textarea
+    attributes: { label: "Logs / screenshots", description: "Redact API keys and personal screen content" }

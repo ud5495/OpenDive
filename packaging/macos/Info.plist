@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Extra Info.plist keys merged into the Tauri macOS bundle.
+  Copy this file to src-tauri/Info.plist before running `cargo tauri build`
+  (Tauri v2 merges src-tauri/Info.plist automatically).
+  Screen Recording and Accessibility are granted by the user in System
+  Settings -> Privacy & Security; they are TCC permissions, not entitlements.
+-->
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>OpenDive uses the microphone to accept spoken tasks when voice mode is enabled. Audio stays in memory and is never written to disk.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>OpenDive may use Apple Events to interact with applications you ask it to control.</string>
+  <key>NSScreenCaptureUsageDescription</key>
+  <string>OpenDive captures your screen so the selected model can see what you are working on. Frames are kept in memory only.</string>
+  <key>NSAccessibilityUsageDescription</key>
+  <string>OpenDive needs Accessibility access to click, type, and read UI elements on your behalf.</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+</dict>
+</plist>

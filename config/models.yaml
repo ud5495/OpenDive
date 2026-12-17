@@ -1,0 +1,66 @@
+# OpenDive model registry.
+# Logical profiles hide provider-specific model IDs. Users select a profile in
+# Settings; capabilities are probed/validated on first use. No model ID is
+# guaranteed — set env vars or edit provider_model for your account.
+
+default_profile: default
+
+profiles:
+  default:
+    model: openai-chat-vision
+  fastest:
+    model: openai-fast-vision
+
+models:
+  openai-chat-vision:
+    adapter: openai
+    provider_model: "${OPENAI_DEFAULT_MODEL}" # e.g. your chosen vision+tool model
+    api_key_env: OPENAI_API_KEY
+    transport: auto # auto | turn | realtime
+    capabilities: [vision, tools, streaming]
+    latency_tier: default
+
+  openai-fast-vision:
+    adapter: openai
+    provider_model: "${OPENAI_FAST_MODEL}"
+    api_key_env: OPENAI_API_KEY
+    transport: auto
+    capabilities: [vision, tools, streaming]
+    latency_tier: fastest
+
+  claude:
+    adapter: anthropic
+    provider_model: "${ANTHROPIC_MODEL}"
+    api_key_env: ANTHROPIC_API_KEY
+    transport: turn
+    capabilities: [vision, tools, streaming]
+    latency_tier: default
+
+  gemini:
+    adapter: google
+    provider_model: "${GEMINI_MODEL}"
+    api_key_env: GEMINI_API_KEY
+    transport: auto
+    capabilities: [vision, tools, streaming, realtime, native_audio]
+    latency_tier: default
+
+  local:
+    adapter: ollama
+    provider_model: "${OLLAMA_VISION_MODEL}"
+    base_url: http://localhost:11434
+    transport: turn
+    capabilities: [vision, tools]
+    latency_tier: local
+
+# Capability-aware fallback: a vision task skips text-only models; native audio
+# falls back to STT transcripts when the adapter lacks native_audio.
+fallback_chain: [openai-chat-vision, claude, gemini, local]
+
+# USD per 1M tokens; placeholders — fill actual pricing in user config for
+# accurate cost estimates and budget caps.
+pricing:
+  openai-chat-vision: {input: 0.0, output: 0.0, image: 0.0}
+  openai-fast-vision: {input: 0.0, output: 0.0, image: 0.0}
+  claude: {input: 0.0, output: 0.0, image: 0.0}
+  gemini: {input: 0.0, output: 0.0, image: 0.0}
+  local: {input: 0.0, output: 0.0, image: 0.0}

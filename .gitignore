@@ -1,0 +1,46 @@
+# ---- local AI workspace (never commit) ----
+.brain/
+.skills/
+.opencode/
+.claude/
+.cursor/
+.aider*
+
+# ---- secrets & local env ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# ---- build artifacts ----
+target/
+node_modules/
+dist/
+dist-ssr/
+src-tauri/binaries/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+*.log
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+*.spec.bak
+sidecar/dist/
+sidecar/build/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
